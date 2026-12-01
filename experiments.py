@@ -22,8 +22,11 @@ def get_conflict_sets(circuit_id: int) -> list[set]:
     # find the circuit file and read its conflict sets
     circuit_path = os.path.join("circuits", f"circuit{circuit_id}.txt")
     retriever = ConflictSetRetriever(circuit_path)
-    # turn each list into a set, compare them easily
-    return [set(conflict_set) for conflict_set in retriever.retrieve_conflict_sets()]
+    # turn each list into a set so they are easy to compare
+    conflict_sets = []
+    for conflict_set in retriever.retrieve_conflict_sets():
+        conflict_sets.append(set(conflict_set))
+    return conflict_sets
 
 
 def brute_force_hitting_sets(conflict_sets: list[set]) -> list[set]:
