@@ -101,8 +101,7 @@ def run_benchmark(
     heuristics=("default", "smallest", "largest"),
     repeat: int = 20,
     number: int = 100,
-    output_csv: str = "results.csv",
-) -> None:
+    output_csv: str = "results.csv",) -> None:
     """
     Benchmark hitting-set configurations across all circuits and write metrics to CSV.
     """
