@@ -103,7 +103,7 @@ def plot_circuit_3():
         d.add(elm.Dot().at(x.out).label('0', loc='right'))
         d.add(elm.Dot().at(a.out).label('1', loc='right'))
 
-    webbrowser.open('circuitssvg/circuit3.svg')
+    webbrowser.open('.circuit.svg')
 
 
 def plot_circuit_4():
