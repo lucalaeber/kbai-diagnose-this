@@ -95,7 +95,7 @@ def build_and_run_hs_tree(conflict_sets, breadth_first, pruning, heuristic):
     }
 
 def run_benchmark(
-    circuits=range(1, 8),
+    circuits=range(1, 11),
     search_strategies=("BFS", "DFS"),
     pruning_options=(True, False),
     heuristics=("default", "smallest", "largest"),

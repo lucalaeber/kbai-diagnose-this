@@ -56,6 +56,15 @@ def score_function(hitting_sets, chosen_hitting_sets):
     hitting_sets = [set(s) for s in hitting_sets]
     chosen_hitting_sets = [set(s) for s in chosen_hitting_sets]
 
+    if not hitting_sets:
+        # did the player guess any components at all?
+        guessed_a_component = any(chosen_hitting_sets)
+
+        if guessed_a_component:
+            return 0.0
+        else:
+            return 100.0
+
     matched_guessed = set()
     total_score = 0
 
