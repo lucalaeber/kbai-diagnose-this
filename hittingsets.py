@@ -163,13 +163,15 @@ def run_hitting_set_algorithm(conflict_sets, breadth_first=True, use_pruning=Fal
     :return: the hitting sets and minimal hitting sets as list of lists
     """
     # the tree code works with frozensets (fast intersection and subset checks)
-    conflict_sets = [frozenset(conflict_set) for conflict_set in conflict_sets]
+    frozen_sets = []
+    for conflict_set in conflict_sets:
+        frozen_sets.append(frozenset(conflict_set))
 
     # put the conflict sets in the order of the chosen heuristic
-    conflict_sets = order_conflict_sets(conflict_sets, heuristic)
+    ordered_sets = order_conflict_sets(frozen_sets, heuristic)
 
     # build the tree (we only need the closed nodes, so _ ignores the root)
-    _, closed_nodes = build_hitting_set_tree(conflict_sets, breadth_first, use_pruning)
+    _, closed_nodes = build_hitting_set_tree(ordered_sets, breadth_first, use_pruning)
 
     # the path of every closed node is a hitting set; drop duplicates but keep the order
     hitting_sets = []
@@ -180,6 +182,14 @@ def run_hitting_set_algorithm(conflict_sets, breadth_first=True, use_pruning=Fal
     # remove the sets that contain a smaller hitting set
     minimal_hitting_sets = filter_minimal_sets(hitting_sets)
 
-    # convert back to sorted lists of lists
-    return ([sorted(hitting_set) for hitting_set in hitting_sets],
-            [sorted(minimal_set) for minimal_set in minimal_hitting_sets])
+    # turn every hitting set back into a sorted list, so it is easy to read
+    hitting_set_lists = []
+    for hitting_set in hitting_sets:
+        hitting_set_lists.append(sorted(hitting_set))
+
+    # do the same for the minimal hitting sets
+    minimal_set_lists = []
+    for minimal_set in minimal_hitting_sets:
+        minimal_set_lists.append(sorted(minimal_set))
+
+    return hitting_set_lists, minimal_set_lists
