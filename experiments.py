@@ -148,7 +148,7 @@ def run_benchmark(
             # warns, but keep running
             if not is_correct:
                 print(
-                    f"WARNING: Mismatch on circuit {circuit_id} "
+                    f"Mismatch: {circuit_id} "
                     f"({strategy}, pruning={pruning}, heuristic={heuristic}): "
                     f"got {actual_minimal}, expected {expected_minimal}"
                 )
